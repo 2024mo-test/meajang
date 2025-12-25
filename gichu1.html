@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <title>매장유산법령 기출문제</title>
+    <!-- 구글 폰트 추가 -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- 부트스트랩 CSS 추가 -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 부트스트랩 JS 및 제이쿼리 추가 -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
+
+        * {
+            font-family: "Gowun Dodum", sans-serif;
+            color: black;
+        }
+
+        body {
+            background-color: #e0e0e0;
+            /* 전체 배경 명암 처리 */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 20px;
+        }
+
+        /* 전체 컨테이너 */
+        .container {
+            width: 25cm;
+            /* 전체 시험지 크기 */
+            background-color: white;
+            /* 시험지 영역을 화이트로 */
+            margin: 0 auto;
+            /* 중앙 정렬 */
+            padding: 50px;
+            box-sizing: border-box;
+            margin-bottom: 30px;
+        }
+
+        /* 페이지 하단의 이전/다음 버튼 */
+        .footer {
+            position: absolute;
+            bottom: -60px;
+            /* 문제지 박스 외곽 경계선 아래에 위치 */
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            /* 버튼과 좌우 화면 끝 사이 간격 */
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            width: auto;
+            /* 버튼의 너비가 경계선을 넘지 않게 자동으로 조정 */
+        }
+
+        /* 헤드 영역 */
+        .header {
+            width: 100%;
+            max-width: 24cm;
+            /* 18cm로 고정된 시험지 폭 */
+            height: 50px;
+            border: 2px solid black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            /* 상단 패딩 */
+
+            box-sizing: border-box;
+            background-color: rgba(220, 220, 220, 0.5);
+            /* 약한 회색 배경 */
+            line-height: 50px;
+        }
+
+        .left-header {
+            padding-left: 20px;
+            /* 좌측 텍스트를 안으로 넣음 */
+        }
+
+        .right-header {
+            padding-right: 40px;
+            /* 우측 텍스트를 안으로 넣음 */
+        }
+
+        /* 문제 영역의 좌우 배치 대신 위아래 배치 */
+        .problem-area {
+            width: 22cm;
+            border: none;
+            /* 외곽 경계선 제거 */
+            padding: 40px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            /* 세로 방향으로 배치 */
+            position: relative;
+            font-size: 17px !important;
+        }
+
+        /* 문제 영역에 임시 배경 컬러 추가 */
+        .question {
+            margin-bottom: 23px !important;
+            /* 질문지와 질문지 사이 간격 줄이기 */
+            padding: 5px;
+            background-color: transparent;
+            /* 문제 내부는 흰색으로 강조 */
+
+            box-sizing: border-box;
+        }
+
+        /* 질문 텍스트 줄바꿈 설정 */
+        .question p {
+            margin: 8px;
+            /* 질문지와 답지 사이 간격 줄이기 */
+            text-indent: -1em;
+            /* 질문 번호 바로 아래에서 시작되지 않도록 */
+            padding-left: 0.5em;
+            /* 첫 줄 이후 줄 시작을 동일하게 맞춤 */
+        }
+
+        .choices {
+            margin-top: 0px !important;
+            /* 질문지와 답지 사이 간격을 줄이기 */
+        }
+
+        /* 선택지 텍스트 줄바꿈 설정 */
+        .choices .choice {
+            text-indent: -1.5em;
+            /* 선택지 번호 바로 아래에서 줄이 시작되지 않도록 */
+            padding-left: 2em;
+            /* 첫 줄 이후 줄 시작을 동일하게 맞춤 */
+            margin-bottom: 5px;
+        }
+
+        /* 선택지 버튼 활성화 */
+        .choice-button {
+            width: 30px;
+            /* 선택지 버튼의 넓이 */
+            height: 30px;
+            /* 선택지 버튼의 높이 */
+            line-height: 30px;
+            /* 텍스트를 중앙에 배치 */
+            text-align: center;
+            /* 텍스트 중앙 정렬 */
+            border-radius: 50%;
+            /* 둥근 버튼 */
+            padding: 0;
+            /* 추가 여백 없음 */
+            margin-right: 5px;
+            /* 선택지 텍스트와의 간격 */
+            cursor: pointer;
+            box-sizing: border-box;
+            /* 테두리와 내부 여백을 포함한 크기 정의 */
+            position: relative;
+            /* ✔ 표시 위치 기준 */
+        }
+
+        .choice-button.selected::after {
+            content: 'V';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%);
+            /* 중심에서 약간 위 */
+            font-size: 19px;
+            font-weight: bold;
+
+            pointer-events: none;
+        }
+
+        .choice-button.selected.correct::after {
+            color: black;
+        }
+
+        /* 오답인 경우 (빨강) */
+        .choice-button.selected.incorrect::after {
+            color: red;
+        }
+
+        /* 버튼에 마우스를 올렸을 때 투명한 원형 실선 유지 */
+        .choice-button:hover {
+            border-color: transparent;
+            /* 여전히 투명 */
+        }
+
+        .choices-horizontal {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            /* 줄바꿈 허용 (선택사항); 2유형 */
+            gap: 10px;
+        }
+
+        .choices-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 20px;
+            /* 세로(위 아래 간격) 10px, 가로(좌우 간격) 30px 간격 ; 3유형 */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 13cm;
+            /* 가로 13cm */
+            height: 7cm;
+            /* 세로 7cm */
+            border-radius: 10px;
+            /* 각 모서리 레디우스 10px */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            /* 상단 약한 명암 처리 */
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            /* 좌우 정렬 */
+            align-items: center;
+            /* 내용 수직 중앙 정렬 */
+            font-size: 20px;
+            /* 상단 폰트 크기 */
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 1px solid lightgray;
+            /* 상단 구분선 */
+            height: 40px;
+            /* 상단의 높이 고정 */
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            /* 확인 버튼 우측 정렬 */
+            border-top: none;
+            /* 보이지 않게 투명 처리 */
+        }
+
+        .modal-body {
+            padding: 6px;
+            font-size: 16px;
+            /* 텍스트 폰트 크기 */
+            line-height: 1.5;
+            /* 줄 간격 설정 */
+        }
+
+        button.confirm-button {
+            width: 50px;
+            /* 버튼의 너비 */
+            height: 30px;
+            /* 버튼의 높이 */
+            padding: 3px 3px;
+            /* 내부 여백 조정 */
+            margin: 0;
+            /* 외부 여백 제거 */
+            line-height: normal;
+            /* 텍스트가 중앙에 위치하도록 */
+            border-radius: 10px;
+            /* 모서리 둥글게 */
+            background-color: rgb(161, 160, 160);
+            /* 버튼 배경색 (녹색) */
+            color: white;
+            /* 버튼 글씨색 */
+            font-size: 16px;
+            /* 폰트 크기 */
+            border: none;
+            /* 테두리 제거 */
+            cursor: pointer;
+            /* 커서 모양 변경 */
+        }
+
+        button.confirm-button:hover {
+            background-color: #45a049;
+            /* 마우스 오버 시 버튼 색상 */
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function handleChoiceClick(element, isCorrect, modalId) {
+            const questionBox = element.closest('.question'); // 해당 문제 영역
+            const buttons = questionBox.querySelectorAll('.choice-button');
+
+            // 기존 선택 해제 및 클래스 제거
+            buttons.forEach(btn => {
+                btn.classList.remove('selected', 'correct', 'incorrect');
+            });
+
+            // 새 선택 적용
+            element.classList.add('selected');
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+            }
+
+            // 정오답 처리
+            const answerText = document.getElementById(modalId).querySelector('#answerText');
+            answerText.textContent = isCorrect ? '정답입니다!' : '오답입니다.';
+            document.getElementById(modalId).style.display = "block";
+        }
+    </script>
+    <script>
+        function openAnswerModal(isCorrect, modalId) {
+            // 정답 여부 설정
+            const answerText = document.getElementById(modalId).querySelector('#answerText');
+            answerText.textContent = isCorrect ? '정답입니다!' : '오답입니다.';
+
+            // 모달창 열기
+            document.getElementById(modalId).style.display = "block";
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+    </script>
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+        });
+        document.addEventListener('selectstart', function (e) {
+            e.preventDefault();
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <!-- 전체 컨테이너 -->
+    <div class="container">
+        <!-- 헤드 영역 -->
+        <div class="header">
+            <div class="left-header">
+                <h1 style="font-size: 24px; font-weight: 550; line-height: normal;">매장유산법령 
+                </h1>
+                <!-- 수동 입력 -->
+            </div>
+            <div class="right-header">
+                <h3 style="font-size: 20px; line-height: normal;"> 2015 ~ 2025 기출 문제 ( 2025. 08 ) </h3> <!-- 수동 입력 -->
+            </div>
+        </div>
+        <!-- 문제 영역 -->
+        <div class="problem-area">
+            <!-- 좌측 문제 칸 -->
+            <div class="left-column">
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>1. 매장유산 보호 및 조사에 관한 법령상 매장유산에 관한 설명으로 옳은 것은? (15 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">①</span>
+                            건조물 등에 포장(包藏)되어 있는 유형의 문화유산은 매장유산이다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal1')">②</span>
+                            토지에 매장되어 있는 유형의 문화유산은 매장유산이다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">③</span>
+                            지표에 퇴적되어 있는 화석은 매장유산이 아니다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal1')">④</span>
+                            공해에 존재하는 모든 유형문화유산은 매장유산이다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal1" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal1')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제2조 제1호 <br> (정의) 이 법에서 “매장유산”이란 다음 각 호의 것을
+                                말한다.<br> 1. 토지 또는 수중에 매장되거나 분포되어 있는 문화유산 </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>2. 매장유산 보호 및 조사에 관한 법령상 지질학적으로 가치가 큰 매장유산 중에서 학술적 가치가 큰 자연지형에 해당하지 않는 것은? (16 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal2')">①</span>
+                            화산활동에 의하여 형성된 화구(火口)
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal2')">②</span>
+                            풍화작용과 관련된 토르(tor)
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal2')">③</span>
+                            퇴적구조와 관련된 관입(貫入)
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal2')">④</span>
+                            구조운동에 의하여 형성된 폭포
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal2" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal2')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제2조 <br> “대통령령으로 정하는 지질학적인 가치가 큰 것”이란 별표 1과
+                                같다.<br>3. 학술적 가치가 큰 자연지형
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>3. 매장유산 보호 및 조사에 관한 법령상 지질학적으로 가치가 큰 매장유산 중에서 ‘지각의 형성과 관계되거나 한반도 지질계통을 대표하는 암석과 지질구조의 주요 분포지와 지질
+                        경계선’에 해당하지 않는 것은? (19 기출)<br>
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal3')">①</span>
+                            화구(火口), 칼데라(caldera)와 같은 화산활동에 의하여 형성된 지형
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">②</span>
+                            지구 내부의 구성 물질로 해석되는 암석이 산출되는 분포지
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">③</span>
+                            한반도 지질계통의 전형적인 지질 경계선
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal3')">④</span>
+                            지판(地板) 이동의 증거가 되는 지질구조나 암석
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal3" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal3')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제2조 <br> “대통령령으로 정하는 지질학적인 가치가 큰 것”이란 별표 1과
+                                같다. <br> 1. 지각의 형성과 관계되거나 한반도 지질계통을 대표하는 암석과 지질구조의 주요 분포지와 지질 경계선
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>4. 매장유산 보호 및 조사에 관한 법령상 매장유산의 정의에 해당하지 않는 것은? (20 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal4')">①</span>
+                            공해에 매장되어 있는 모든 유형문화유산
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">②</span>
+                            하천에 생성되어 있는 천연동굴
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">③</span>
+                            배타적 경제수역 및 대륙붕에 관한 법률에 따른 배타적 경제수역에 존재하는 유형의 문화유산
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal4')">④</span>
+                            건조물 등의 부지에 매장되어 있는 유형의 문화유산
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal4" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal4')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제3조 제2호 <br> 2. 공해에 존재하는 대한민국 기원 문화유산
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>5. 매장유산 보호 및 조사에 관한 법령상 매장유산 유존지역에 관한 설명으로 옳은 것은? (18 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">①</span>
+                            「문화유산법」에 따른 임시지정문화재가 있는 지역은 매장유산 유존지역에 해당하지 아니한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">②</span> 지방자치단체의 장은 매장유산 유존지역의
+                            위치에 관한 정보를 전자적인 방법을 통하여 상시적으로 유지ㆍ관리하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal5')">③</span>
+                            누구든지 「매장유산법」에서 정하는 바에 따르지 아니하고는 매장유산 유존지역을 조사ㆍ발굴하여서는 아니 된다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal5')">④</span>
+                            매장유산 유존지역의 위치에 관한 정보의 구체적 표시방법에 필요한 사항은 국가유산청장이 정한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal5" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal5')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제4조 <br> (매장유산 유존지역의 보호) 대통령령으로 정하는 바에 따라 매장유산이
+                                존재하는 것으로 인정되는 지역(이하 “매장유산 유존지역”이라 한다)은 원형이 훼손되지 아니하도록 보호되어야 하며, 누구든지 이 법에서 정하는 바에 따르지
+                                아니하고는 매장유산 유존지역을 조사ㆍ발굴하여서는 아니 된다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>6. 매장유산 보호 및 조사에 관한 법령상 매장유산 유존지역에 관한 설명으로 옳지 않은 것은? (22 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">①</span>
+                            국가유산청장은 매장유산 유존지역의 위치에 관한 정보를 전자적인 방법을 통하여 상시적으로 유지․관리하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal6')">②</span>
+                            지방자치단체의 장은 매장유산 유존지역의 적정성, 현재 지형 현황 등에 대한 의견을 문화유산위원회에 제출하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">③</span>
+                            국가유산청장은 매장유산 유존지역의 위치에 관한 정보를 상시적으로 공개할 때에는 축척 2만 5천분의 1의 지도에 표시해서 하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal6')">④</span>
+                            국가유산청장은 매장유산 유존지역의 위치에 관한 정보를 국가유산청의 인터넷 홈페이지등에 공개하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal6" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal6')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제3조 제3항 <br> ③ 지방자치단체의 장은 제1항에 따른 매장유산 유존지역의
+                                적정성, 현재 지형 현황 등에 대한 의견을 국가유산청장에게 제출할 수 있다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>7. 매장유산 보호 및 조사에 관한 법령상 매장유산 유존지역에 관한 설명으로 옳지 않은 것은? (23 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal7')">①</span>
+                            「문화유산법」에 따른 임시지정문화유산이 있는 지역은 매장유산 유존지역에 포함되지 않는다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">②</span>
+                            지방자치단체의 장은 매장유산 유존지역의 적정성, 현재 지형 현황 등에 대한 의견을 국가유산청장에게 제출할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">③</span>
+                            국가유산청장은 매장유산 유존지역의 위치에 관한 정보를 전자적인 방법을 통하여 상시적으로 유지ㆍ관리하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal7')">④</span> 국가유산청장은 매장유산 유존지역의 위치에
+                            관한 정보를 국가유산청의 인터넷 홈페이지 등에 공개하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal7" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal7')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제3조 제1항 제5호 <br> 5. 「문화유산의 보존 및 활용에 관한 법률」
+                                제2조제3항제1호에 따른 국가지정문화유산, 같은 항 제2호에 따른 시ㆍ도지정문화유산 및 같은 법 제32조에 따른 임시지정문화유산이 있는 지역
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>8. 매장유산 보호 및 조사에 관한 법령상 매장유산 유존지역이 아닌 것은? (24 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal8')">①</span>
+                            「근현대문화유산법」에 따른 국가등록문화유산이 있는 지역
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">②</span>
+                            「문화유산법」에 따른 임시지정문화유산이 있는 지역
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">③</span>
+                            지방자치단체에서 작성한 문화유적분포지도에 매장유산이 존재하는 것으로 표시된 지역
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal8')">④</span>
+                            「문화유산법」에 따른 보호구역에서 국가유산청장이 매장유산에 대하여 조사한 결과 매장유산이 존재하는 것으로 인정된 지역
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal8" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal8')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제3조 제1항 <br> (매장유산 유존지역의 범위 등) ① 법 제4조에 따라
+                                매장유산이 존재하는 것으로 인정되는 지역(이하 “매장유산 유존지역”이라 한다)은 다음 각 호와 같다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>9. 매장유산 보호 및 조사에 관한 법령상 지표조사 보고서에 포함되어야 할 사항을 모두 고른 것은? <br> (23 기출)
+                    </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+
+                        <p>ㄱ. 해당 사업지역의 역사, 고고(考古), 민속, 지질 및 자연 환경에 대한 문헌조사 내용</p>
+                        <p>ㄴ. 해당 사업지역의 유물 산포지, 유구 산포지, 민속, 고건축물(근대건축물을 포함한다), 지질 및 <br>자연 환경 등에 대한 현장조사 내용</p>
+                        <p>ㄷ. 해당 사업지역의 지표조사를 실시한 조사기관의 의견</p>
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">①</span>
+                            ㄱ, ㄴ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">②</span>
+                            ㄱ, ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal9')">③</span>
+                            ㄴ, ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button" onclick="handleChoiceClick(this, true, 'answerModal9')">④</span>
+                            ㄱ, ㄴ, ㄷ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal9" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal9')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제5조의3 제2항 <br> ② 제1항에 따른 지표조사 보고서에는 다음 각 호의
+                                사항이 포함되어야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>10. 매장유산 보호 및 조사에 관한 법령상 매장유산 발굴에 관한 설명으로 옳은 것은? (16 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">①</span>
+                            발굴허가신청서를 제출받은 지방자치단체의 장은 7일 이내에 발굴의 필요 여부 및 범위, 현장 여건에 적합한 보존방안 등에 관하여 국가유산청장에게 의견을 제출할 수
+                            있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">②</span>
+                            국가유산청장은 발굴기간이 100일 이상인 사업에 대하여는 문화유산위원회의 심의를 거친 후에 발굴허가 여부를 결정하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal10')">③</span>
+                            유적(遺蹟)의 정비사업을 목적으로 매장유산 유존지역을 발굴하는 경우에는 해당 국가유산의 발굴을 허가받은 자가 그 경비를 부담한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal10')">④</span>
+                            국가유산청장은 발굴된 유적의 성격을 규명하는 데에 장기간 연구가 필요하거나 출토된 유물을 보존 처리하는 등 정당한 사유가 있다고 인정되는 경우에는 1년의 범위에서
+                            발굴조사보고서의 제출기한을 연장할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal10" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal10')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제11조 제3항 <br> ③ 매장유산 유존지역을 발굴하는 경우 그 경비는
+                                제1항제1호ㆍ제2호 및 제4호의 경우에는 해당 국가유산의 발굴을 허가받은 자가, 같은 항 제3호의 경우에는 해당 공사의 시행자가 부담한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>11. 매장유산 보호 및 조사에 관한 법령상 매장유산의 발굴 및 조사에 관한 설명으로 옳은 것은? <br> (17 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal11')">①</span>
+                            발굴허가 신청서를 제출받은 지방자치단체의 장은 7일 이내에 발굴의 필요 여부 및 범위 등에 관하여 국가유산청장에게 의견을 제출하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">②</span>
+                            발굴 완료의 보고는 발굴이 완료된 날부터 30일 이내에 관할 지방자치단체의 장을 통해 국가유산청장에게 보고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">③</span>
+                            국가유산청장은 발굴된 매장유산이 역사적ㆍ예술적 또는 학술적으로 가치가 큰 경우에는 문화유산위원회의 심의를 거쳐 아니하고 직접 보존조치를 지시할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal11')">④</span> 발굴허가를 받은 자는 발굴이 끝난
+                            날부터 3년 이내에 발굴조사 보고서를 국가유산청장에게 제출하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal11" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal11')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제11조 제1항 <br> (발굴허가의 신청 및 제한) ① 법 제12조제1항에 따라
+                                발굴허가 신청서를 제출받은 지방자치단체의 장은 7일 이내에 발굴의 필요 여부 및 범위, 현장 여건에 적합한 보존 방안 등에 관하여 국가유산청장에게 의견을
+                                제출하여야 한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>12. 매장유산 보호 및 조사에 관한 법령상 매장유산 유존지역의 발굴에 관한 설명으로 옳지 않은 것은? (18 기출)</p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal12')">①</span>
+                            유적(遺蹟)의 정비사업을 목적으로 발굴하는 경우 그 경비는 원칙적으로 국가나 지방자치단체가 부담한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">②</span> 멸실ㆍ훼손 등의 우려가 있는 유적을 긴급하게 발굴할 필요가 있는 경우 국가유산청장의 허가를 받은 때에는 발굴할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">③</span> 연구목적으로 발굴하는 경우 그 발굴기간이 200일 이상인 사업에 대해서는 문화유산위원회의 심의를 거친 후에 발굴허가 여부를 결정하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal12')">④</span> 국가유산청장은 발굴허가를 취소하는 경우에는 해당 사업지역을 관할하는 지방자치단체의 장에게 통보하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal12" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal12')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제11조 제3항 <br> ③ 매장유산 유존지역을 발굴하는 경우 그 경비는 제1항제1호ㆍ제2호 및 제4호의 경우에는 해당 국가유산의 발굴을 허가받은 자가, 같은 항 제3호의 경우에는 해당 공사의 시행자가 부담한다. 다만, 대통령령으로 정하는 건설공사로 인한 발굴에 사용되는 경비는 예산의 범위에서 국가나 지방자치단체가 지원할 수 있다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>13. 매장유산 보호 및 조사에 관한 법령상 매장유산 유존지역의 발굴에 관한 설명으로 옳은 것은? <br> (20 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal13')">①</span>
+                            유적의 정비사업을 목적으로 매장유산 유존지역을 발굴하는 경우 국가유산청장의 허가없이도 발굴할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal13')">②</span> 연구 목적으로 국가유산청장의 허가를 받아 매장유산 유존지역을 발굴하는 경우 그 경비는 해당 국가유산의 발굴을 허가받은 자가 부담한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal13')">③</span> 국가유산청장은 공공목적에 필요한 경우라도 폐사지(廢寺址) 등 역사적 가치가 높은 지역의 매장유산 유존지역을 발굴할 수는 없다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal13')">④</span> 국가유산청장이 매장유산 유존지역을 발굴한 경우 손실보상에 관하여 국가유산청과 손실을 받은 자의 협의가 성립되지 않으면 손실을 받은 자는 시ㆍ도행정심판위원회에 재결을 신청하여야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal13" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal13')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제11조 제3항 <br> ③ 매장유산 유존지역을 발굴하는 경우 그 경비는 제1항제1호ㆍ제2호 및 제4호의 경우에는 해당 국가유산의 발굴을 허가받은 자가, 같은 항 제3호의 경우에는 해당 공사의 시행자가 부담한다. 다만, 대통령령으로 정하는 건설공사로 인한 발굴에 사용되는 경비는 예산의 범위에서 국가나 지방자치단체가 지원할 수 있다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- ✅ 2유형: 빈칸 또는 괄호 채워넣기형 문제 템플릿 -->
+                <div class="question">
+                    <p>14. 매장유산 보호 및 조사에 관한 법령상 매장유산 유존지역의 발굴허가 등에 관한 설명으로 옳은 것을 모두 고른 것은? (24 기출)</p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+
+                        <p>ㄱ. 연구 목적으로 발굴하는 경우에는 문화유산위원회의 심의를 거치지 아니하고 국가유산청장이 발굴허가 여부를 결정한다.</p>
+                        <p>ㄴ. 발굴허가를 받은 자는 허가 사항 중 발굴기간을 변경하려는 때에는 국가유산청장에게 변경허가를 받아야 한다.</p>
+                        <p>ㄷ. 매장유산을 훼손할 우려가 커서 부득이 매장유산을 발굴할 필요가 있는 경우에는 그 공사의 시행자는 국가유산청장에게 신고하고 이를 발굴할 수 있다.</p>
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">①</span>
+                            ㄱ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal14')">②</span>
+                            ㄴ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">③</span>
+                            ㄱ, ㄷ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal14')">④</span>
+                            ㄴ, ㄷ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal14" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal14')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제11조 제4항  <br> ④ 제1항 단서에 따라 발굴허가를 받은 자는 허가 사항 중 대통령령으로 정하는 중요한 사항을 변경하려는 때에는 국가유산청장에게 변경허가를 받아야 한다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>               
+                <div class="question">
+                    <p>15. 매장유산 보호 및 조사에 관한 법령상 국가유산청장의 발굴허가를 받아야 하는 사항을 모두 고른 것은? (25 기출)
+                    </p>
+                    <!-- 보기 박스 -->
+                    <div class="example-box"
+                        style="margin-top: 10px; margin-bottom: 30px; padding: 10px; padding-left: 30px; background-color: #f4f4f4; border-radius: 5px; text-align: justify;">
+
+                        <p>ㄱ. 연구 목적으로 발굴하는 경우</p>
+                        <p>ㄴ. 유적의 정비사업을 목적으로 발굴하는 경우</p>
+                        <p>ㄷ. 토목공사를 위하여 부득이 발굴할 필요가 있는 경우</p>
+                        <p>ㄹ. 멸실의 우려가 있는 유적을 긴급하게 발굴할 필요가 있는 경우</p>
+                    </div>
+                    <div class="choices choices-horizontal" style="margin-top: 50px;">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal15')">①</span>
+                            ㄱ, ㄴ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal15')">②</span>
+                            ㄱ, ㄷ, ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal15')">③</span>
+                            ㄴ, ㄷ, ㄹ
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal15')">④</span>
+                            ㄱ, ㄴ, ㄷ, ㄹ
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal15" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal15')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제11조 제1항 <br> (매장유산의 발굴허가 등) ① 매장유산 유존지역은 발굴할 수 없다. 다만, 다음 각 호의 어느 하나에 해당하는 경우로서 대통령령으로 정하는 바에 따라 국가유산청장의 허가를 받은 때에는 발굴할 수 있다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>16. 매장유산 보호 및 조사에 관한 법령상 매장유산의 발굴의 변경허가를 받아야 하는 중요한 사항에 해당하지 않는 것은? (25 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal16')">①</span>
+                            발굴기간
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal16')">②</span>
+                            매장유산 발굴조사의 유형
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal16')">③</span>
+                            발굴면적
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal16')">④</span>
+                            조사단장
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal16" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal16')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제10조의2 <br> (발굴허가의 변경) 법 제11조제4항에서 “대통령령으로 정하는 중요한 사항”이란 다음 각 호의 사항을 말한다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>17. 매장유산 보호 및 조사에 관한 법령상 매장유산 조사기관의 발굴에 참여하는 인력과 그 업무범위의 연결이 옳지 않은 것은? (17 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal17')">①</span>
+                            책임조사원– 매장유산 발굴업무를 총괄적으로 지휘ㆍ감독
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">②</span> 조사원– 책임조사원을 보조하여 매장유산 발굴업무와 사후 정리과정에 대한 업무 수행
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">③</span> 준조사원- 조사원을 보조하여 매장유산 발굴업무와 사후 정리과정에 대한 업무 수행
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal17')">④</span> 보존과학연구원– 책임조사원을 보조하여 발굴된 매장유산의 보존 처리 업무 수행
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal17" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal17')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행규칙 제7조 제1항 제1호 <br> (발굴에 참여하는 인력의 업무범위 등) ① 법 제12조제4항에 따른 조사기관의 발굴에 참여하는 인력(이하 “조사 요원”이라 한다)의 업무범위는 다음 각 호와 같다. <br> 1. 조사단장: 매장유산 발굴 업무를 총괄적으로 지휘ㆍ감독
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>18. 국가유산청장 갑은 을이 소유하는 토지에 매장유산(수중유산 분포지역)이 있음을 확인하고 이 토지에 대한 학술조사가 필요하다고 판단하여 매장유산 보호 및 조사에 관한 법령에 근거하여 매장유산 발굴을 하려고 한다. 이에 관한 설명으로 옳지 않은 것은? (19 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">①</span>
+                            갑은 자신이 직접 발굴을 하지 않고 법령에 따른 매장유산 조사기관으로 하여금 발굴하게 할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">②</span>
+                            갑은 매장유산 발굴의 목적, 방법, 착수 시기 및 소요기간 등의 내용을 발굴 착수일 2주일 전까지 을에게 미리 알려 주어야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal18')">③</span>
+                            매장유산 발굴과 관련하여 갑과 을 사이에 손실보상에 관한 협의가 성립되지 않을 경우 을은 중앙토지수용위원회에 재결을 신청할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal18')">④</span>
+                            발굴 통보를 받은 을은 그 발굴에 대하여 갑에게 의견을 제출할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal18" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal18')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제13조 제6항 <br> ⑥ 제5항에 따른 손실보상에 관하여는 국가유산청장과 손실을 받은 자가 협의하여야 하며, 협의가 성립되지 아니하거나 협의를 할 수 없는 때에는 관할 토지수용위원회에 재결을 신청할 수 있다.
+                            </p>
+                            <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역 -->
+                <div class="question">
+                    <p>19. 매장유산 보호 및 조사에 관한 법령상 국가에 의한 매장유산 발굴에 관한 설명으로 옳지 않은 것은? (단, 권한의 위임․위탁은 고려하지 않음) (23 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">①</span>
+                            국가유산청장은 학술조사 또는 공공목적 등에 필요한 경우 수중유산 분포지역의 매장유산 유존지역을 발굴할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">②</span> 국가유산청장은 매장유산 유존지역을 발굴할 경우 매장유산 유존지역의 소유자, 관리자 또는 점유자에게 발굴의 목적, 방법 및 착수 시기 등을 미리 알려 주어야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal19')">③</span> 국가유산청장은 손실보상에 관하여 손실을 받은 자와 협의하여야 하며, 협의를 할 수 없는 때에는 관할 행정심판위원회에 재결을 신청할 수 있다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal19')">④</span>
+                            국가유산청장은 매장유산 유존지역의 소유자, 관리자 또는 점유자에게 발굴이 완료된 날부터 30일 이내에 출토유물 현황 등 발굴의 결과를 알려 주어야 한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal19" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal19')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제13조 제6항 <br> ⑥ 제5항에 따른 손실보상에 관하여는 국가유산청장과 손실을 받은 자가 협의하여야 하며, 협의가 성립되지 아니하거나 협의를 할 수 없는 때에는 관할 토지수용위원회에 재결을 신청할 수 있다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>20. 매장유산 보호 및 조사에 관한 법령상 발굴허가를 받은 자가 매장유산 유존지역에서 출토된 역사적ㆍ학술적 자료로 그 현상을 변경하지 말고 지체 없이 그 출토된 사실을 국가유산청장에게 신고하여야 하는 것에 해당하지 않는 것은?   (25 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">①</span>
+                            인골ㆍ미라 등 인체유래물
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">②</span> 목재ㆍ초본류
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal20')">③</span> 동물 뼈
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal20')">④</span>
+                            서적류
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal20" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal20')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제14조의4 제1항 <br> (출토자료의 신고 등) ① 법 제14조의2제1항에서 “인골(人骨), 미라 등 대통령령으로 정하는 역사적ㆍ학술적 자료”란 다음 각 호의 어느 하나에 해당하는 자료로서 출토 경위, 잔존 상태 및 희귀성에 비추어 연구ㆍ보관의 가치가 있는 자료(이하 이 조에서 “출토자료”라 한다)를 말한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>21. 매장유산 보호 및 조사에 관한 법령상 발굴된 매장유산의 보존조치 결정에 있어 평가할 사항으로 옳지 않은 것은? (15 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal21')">①</span>
+                            매장유산의 역사성, 원형성, 희소성, 보편성
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">②</span>
+                            매장유산의 내부ㆍ외부의 보존 상태
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">③</span> 매장유산의 접근성, 이용성
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal21')">④</span>
+                            매장유산의 주변 관광자원과의 연계성
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal21" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal21')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제14조 제1항  <br> (발굴된 매장유산의 보존조치 평가) ① 국가유산청장은 발굴된 매장유산에 대하여 법 제14조제1항에 따라 현지보존, 이전보존 또는 기록보존의 조치를 지시하기 위하여 다음 각 호의 사항에 대하여 평가하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>22. 매장유산 보호 및 조사에 관한 법령상 국가유산청장이 발굴된 매장유산에 대하여 법령에 따른 기록보존의 조치를 지시할 때 평가하는 사항으로 옳지 않은 것은? (19 기출)
+                    </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">①</span>
+                            매장유산의 접근성
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">②</span> 매장유산의 지역성
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal22')">③</span> 매장유산 주변 관광자원과의 연계성
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal22')">④</span> 매장유산 주변 주민의 보존 의지
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal22" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal22')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ;  매장유산 보호 및 조사에 관한 법률 시행령 제14조 제1항 <br> (발굴된 매장유산의 보존조치 평가) ① 국가유산청장은 발굴된 매장유산에 대하여 법 제14조제1항에 따라 현지보존, 이전보존 또는 기록보존의 조치를 지시하기 위하여 다음 각 호의 사항에 대하여 평가하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>23. 매장유산 보호 및 조사에 관한 법령상 발굴된 매장유산에 대한 국가유산청장의 보존조치 중 발굴 전 상태로의 복토(覆土)와 관련된 조치는? (19 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">①</span>
+                            실물보존
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal23')">②</span> 현지보존
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">③</span> 현상보존
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal23')">④</span> 현물보존
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal23" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal23')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제14조 제1항 제1호 <br> 1. 현지보존: 국가유산의 전부 또는 일부를 발굴 전 상태로 다시 메워 보존하거나 외부에 노출시켜 보존하는 것
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>24. 매장유산 보호 및 조사에 관한 법령상 매장유산 유존지역에 관한 설명으로 옳지 않은 것은? (21 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">①</span>
+                            문화유산법에 따른 보호구역에서 국가유산청장이 매장유산에 대하여 조사한 결과 매장유산이 존재하는 것으로 인정된 지역은 매장유산 유존지역이다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal24')">②</span> 매장유산 유존지역의 소유자ㆍ점유자 또는 관리자가 매장유산을 발견한 때에는 그 현상을 변경하지 말고 발견한 날부터 7일 이내에 방문 또는 전화 등의 연락수단을 통해 그 발견된 사실을 국가유산청장에게 신고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">③</span> 누구든지 이 법에서 정하는 바에 따르지 아니하고는 매장유산 유존지역을 조사ㆍ발굴하여서는 아니 된다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal24')">④</span> 이미 확인되었거나 발굴 중인 매장유산 유존지역의 현상을 변경한 자는 10년 이하의 징역이나 1억원 이하의 벌금에 처한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal24" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal24')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제17조 제1항 <br> (발견신고) ① 법 제17조에 따른 발견신고는 매장유산을 발견한 날부터 30일 이내에 방문 또는 전화 등의 연락수단을 통하여 하여야 한다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>25. 매장유산 보호 및 조사에 관한 법령상 발견신고된 매장유산의 처리 등에 관련된 일자로 옳지 않은 것은? (22 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal25')">①</span>
+                            매장유산 발견신고는 매장유산을 발견한 날부터 7일 이내
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">②</span> 국가유산의 소유권 판정신청은 「유실물법」에 따른 공고 후 90일 이내
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">③</span> 소유권 판정 신청을 받은 국가유산청장의 소유권의 존재 여부 판정은 「유실물법」에 따른 공고 후 90일이 경과한 날부터 60일 이내
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal25')">④</span>
+                            매장물로서 경찰서장에게 제출된 물건이 국가유산으로 인정된 경우, 경찰서장의 국가유산청장에 대한 제출은 경찰서장에게 제출된 날부터 20일 이내
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal25" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal25')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제17조 제1항 <br> (발견신고) ① 법 제17조에 따른 발견신고는 매장유산을 발견한 날부터 30일 이내에 방문 또는 전화 등의 연락수단을 통하여 하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>26. 매장유산 보호 및 조사에 관한 법령상 발견신고된 매장유산의 처리 등에 관한 설명으로 옳은 것은? (18 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">①</span>
+                            매장유산을 발견한 때에는 그 발견자는 매장유산을 발견한 날부터 14일 이내에 국가유산청장에게 발견신고를 하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal26')">②</span>
+                            국가유산청장은 매장유산의 발견신고가 있으면 해당 국가유산의 소유자가 판명된 경우에는 그 발견자가 소유자에게 반환하게 하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">③</span> 발견신고된 국가유산의 정당한 소유자가 없는 경우 국가에서 직접 보존할 필요가 있는 국가유산이 있으면 「민법」 제253조 및 제254조에 의한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal26')">④</span>
+                            국가유산청장은 해당 국가유산을 국가에 귀속하는 경우 발견자가 토지 또는 건조물 등의 소유자와 동일인이 아닌 경우 경비지출유무에 관계없이 보상금을 균등하게 분할하여 지급한다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal26" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal26')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제18조 제1항 <br> ① 국가유산청장은 제17조에 따른 발견신고가 있으면 해당 국가유산의 소유자가 밝혀진 경우에는 그 발견자가 소유자에게 반환하게 하고, 소유자가 밝혀지지 아니한 경우에는 「유실물법」 제13조에서 준용하는 같은 법 제1조제1항에도 불구하고 관할 경찰서장 또는 자치경찰단을 설치한 제주특별자치도지사에게 이를 알려야 한다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>27. 매장유산 보호 및 조사에 관한 법령상 발견신고된 매장유산의 처리에 관한 설명으로 옳은 것은? <br> (20 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal27')">①</span> 해당 국가유산의 소유자가 판명된 경우에는 그 발견자와 소유자는 공동으로 소유한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal27')">②</span> 발견신고를 받은 국가유산청장은 해당 국가유산의 소유자가 판명되지 아니한 경우 관할 경찰서장 또는 자치경찰단을 설치한 제주특별자치도지사에게 이를 알려야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal27')">③</span> 발견신고를 받은 시장ㆍ군수ㆍ구청장이 발견신고자로부터 해당 국가유산을 제출받은 경우에는 발견자에게 일정한 기간동안 보관하도록 명하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal27')">④</span> 경찰서장 또는 자치경찰단을 설치한 제주특별자치도지사가 공고한 후 180일 이내에 해당 국가유산의 소유자임을 주장하는 자가 있는 경우 국가유산청장은 별도의 절차없이 정당한 소유자에게 반환할 수 있다.
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal27" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal27')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제18조 제1항 <br> ① 국가유산청장은 제17조에 따른 발견신고가 있으면 해당 국가유산의 소유자가 밝혀진 경우에는 그 발견자가 소유자에게 반환하게 하고, 소유자가 밝혀지지 아니한 경우에는 「유실물법」 제13조에서 준용하는 같은 법 제1조제1항에도 불구하고 관할 경찰서장 또는 자치경찰단을 설치한 제주특별자치도지사에게 이를 알려야 한다. 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>28. 매장유산 보호 및 조사에 관한 법령상 발견신고된 매장유산의 처리 등에 관한 설명으로 옳지 않은 것은? (15 기출)</p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal28')">①</span>
+                            매장유산을 발견한 때에는 그 발견자나 매장유산 유존지역의 소유자ㆍ점유자 또는 관리자는 그 현상을 변경하지 말고 대통령령으로 정하는 바에 따라 그 발견된 사실을 국가유산청장에게 신고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal28')">②</span>
+                            매장유산 발견신고 후 해당 국가유산의 소유자가 판명된 경우에는, 국가유산청장은 그 발견자로 하여금 소유자에게 반환하게 하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal28')">③</span> 발견신고된 국가유산의 소유권을 판정받으려는 자는 공고 후 6개월 이내에 해당 국가유산의 소유자임을 증명할 수 있는 자료를 첨부하여 국가유산청장에게 소유권 판정 신청을 하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal28')">④</span> 발견신고된 국가유산에 대해 소유권 판정절차를 거친 결과 정당한 소유자가 없고 역사적ㆍ예술적 또는 학술적 가치가 커서 국가에서 직접 보존할 필요가 있는 경우 국가 귀속대상으로 한다.
+
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal28" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal28')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제18조 제1항 <br> (발견신고된 국가유산의 소유권 판정 절차) ① 법 제20조제1항에 따라 국가유산의 소유권을 판정받으려는 자는 법 제18조제2항 및 제19조제1항에 따른 공고 후 90일 이내에 해당 국가유산의 소유자임을 증명할 수 있는 자료를 첨부하여 국가유산청장에게 소유권 판정 신청을 하여야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>29. 매장유산 보호 및 조사에 관한 법령상 매장유산의 발견신고 및 그 처리에 관한 설명으로 옳은 것은? (24 기출)</p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal29')">①</span>
+                            매장유산를 발견한 때에는 그 발견자는 14일 이내에 그 발견된 사실을 국가유산청장에게 신고하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal29')">②</span>
+                            국가유산청장은 발견신고가 있으면 해당 국가유산의 소유자가 밝혀지지 아니한 경우에는 그 발견자가 관할 경찰서장 또는 자치경찰단을 설치한 제주특별자치도지사에게 해당 국가유산을 제출하게 하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal29')">③</span> 국가유산청장에게 발견신고된 국가유산의 소유자가 밝혀진 경우에도 국가에서 직접 보존할 필요가 있는 국가유산은 국가에 귀속한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal29')">④</span> 「유실물법」에 따라 경찰서장에게 매장물 또는 유실물로서 제출된 물건이 국가유산으로 인정되는 경우에는 경찰서장은 「유실물법」에 따라 이를 공고하여야 한다.
+
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal29" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal29')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 제19조 제1항 <br> (경찰서장 등에 신고된 국가유산의 처리 방법) ① 「유실물법」에 따라 경찰서장 또는 자치경찰단을 설치한 제주특별자치도지사에게 매장물 또는 유실물로서 제출된 물건이 국가유산으로 인정되는 경우에는 경찰서장 또는 자치경찰단을 설치한 제주특별자치도지사는 「유실물법」에 따라 이를 공고하고, ~ 
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>30. 매장유산 보호 및 조사에 관한 법령상 발견신고된 국가유산의 소유권 판정 및 국가귀속 등에 관한 설명으로 옳지 않은 것은? (25 기출) </p>
+                    <div class="choices">
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal30')">①</span>
+                            국가유산청장은 정당한 소유자가 없는 경우 국가에서 직접 보존할 필요가 있는 국가유산이 있으면 ｢민법｣에도 불구하고 국가에 귀속한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal30')">②</span>
+                            국가유산의 소유권을 판정받으려는 자는 관련 법률에 따른 공고 후 90일 이내에 국가유산청장에게 소유권 판정 신청을 하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, true, 'answerModal30')">③</span> 국가유산청장은 소유권 판정 신청을 받으면 관련 법률에 따라 공고한 후 60일이 경과한 날부터 90일 이내에 그 소유권의 존재 여부를 판정하여야 한다.
+                        </div>
+                        <div class="choice">
+                            <span class="choice-button"
+                                onclick="handleChoiceClick(this, false, 'answerModal30')">④</span> 국가유산청장이 국가에 귀속된 국가유산을 대여하는 경우 그 기간은 특별한 사정이 없는 한 1년 이내로 한다
+
+                        </div>
+                    </div>
+                </div>
+                <!-- 문제 영역이 끝나는 부분 아래에 배치 -->
+                <div id="answerModal30" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <span id="answerText">정답입니다!</span> <!-- 좌측 정답 여부 표시 -->
+                            <button class="confirm-button" onclick="closeModal('answerModal30')">확인</button>
+                            <!-- 우측 끝 확인 버튼 -->
+                        </div>
+                        <!-- 하단 텍스트 영역을 아래에 배치 -->
+                        <div class="modal-body">
+                            <p id="lawText">법조문 ; 매장유산 보호 및 조사에 관한 법률 시행령 제18조 제2항 <br> ② 국가유산청장은 제1항에 따른 소유권 판정 신청을 받으면 법 제18조제2항 및 제19조제1항에 따라 공고한 후 90일이 경과한 날부터 60일 이내에 그 소유권의 존재 여부를 판정하여야 한다. 이 경우 해당 국가유산 전문가, 법률 전문가, 이해관계자 및 관계 기관의 의견을 들어야 한다.
+                            </p> <!-- 법조문 표시 -->
+                        </div>
+                    </div>
+                </div>            
+            </div>
+        </div>
+        <!-- 좌우 이동 버튼 -->
+        <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+            <button onclick="goToPrev()" style="
+                width: 80px;
+                height: 35px;
+                font-size: 15px;
+                padding: 6px 10px;
+                background-color: #e8e7e7;
+                border: 1px solid #e8e7e7; /* 배경색과 동일하게 */
+                border-radius: 6px;">
+                ← 홈
+            </button>
+            <button onclick="goToNext()" style="
+                width: 80px;
+                height: 35px;
+                font-size: 15px;
+                padding: 6px 10px;
+                background-color: #e8e7e7;
+                border: 1px solid #e8e7e7;
+                border-radius: 6px;">
+                다음 →
+            </button>
+        </div>
+        <!-- ✅ 저작권 문구
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 13px; color: #999;">
+                    ※ 이 콘텐츠는 저작권 보호를 받으며, 무단 복제·배포·인용을 금합니다.
+                </p>
+            </div> -->
+    </div>
+    <script>
+        function goToPrev() {
+            // 이전 페이지 링크로 이동
+            window.location.href = "index.html";  // ← 원하는 URL로 교체
+        }
+
+        function goToNext() {
+            // 다음 페이지 링크로 이동
+            window.location.href = "gichu2.html";  // ← 원하는 URL로 교체
+        }
+    </script>
+
+</body>
+
+</html>
